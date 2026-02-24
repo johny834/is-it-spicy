@@ -57,8 +57,53 @@
   .subtitle {
     font-size: 1.1rem;
     color: rgba(255,255,255,0.85);
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     font-weight: 400;
+  }
+
+  .nationality-pick {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .nat-btn {
+    background: rgba(255,255,255,0.15);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .nat-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+  }
+
+  .nat-btn.selected {
+    background: rgba(255,255,255,0.95);
+    border-color: #fff;
+    transform: scale(1.05);
+  }
+
+  .nat-btn .flag {
+    font-size: 2.5rem;
+    display: block;
+  }
+
+  .nat-btn .label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    margin-top: 5px;
+  }
+
+  .nat-btn.selected .label {
+    color: #ff6b35;
   }
 
   .btn {
@@ -164,7 +209,19 @@
   <h1>Is It Spicy?</h1>
   <p class="subtitle">The Definitive Indian Food Guide™</p>
 
-  <button class="btn" id="askBtn" onclick="askTheOracle()">Find Out! 🔥</button>
+  <p class="subtitle" style="margin-bottom: 15px; font-weight: 700;">First, who are you?</p>
+  <div class="nationality-pick">
+    <div class="nat-btn" id="pick-indian" onclick="pickNationality('indian')">
+      <span class="flag">🇮🇳</span>
+      <span class="label">Indian</span>
+    </div>
+    <div class="nat-btn" id="pick-czech" onclick="pickNationality('czech')">
+      <span class="flag">🇨🇿</span>
+      <span class="label">Czech</span>
+    </div>
+  </div>
+
+  <button class="btn" id="askBtn" onclick="askTheOracle()" style="display:none;">Find Out! 🔥</button>
 
   <div class="result" id="result"></div>
 
@@ -183,6 +240,17 @@
     span.style.animationDelay = Math.random() * 6 + 's';
     span.style.animationDuration = (4 + Math.random() * 4) + 's';
     container.appendChild(span);
+  }
+
+  let nationality = null;
+
+  function pickNationality(nat) {
+    nationality = nat;
+    document.getElementById('pick-indian').classList.toggle('selected', nat === 'indian');
+    document.getElementById('pick-czech').classList.toggle('selected', nat === 'czech');
+    document.getElementById('askBtn').style.display = '';
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('askBtn').textContent = 'Find Out! 🔥';
   }
 
   const shuffleOptions = [
@@ -211,11 +279,16 @@
       if (count >= totalShuffles) {
         clearInterval(interval);
         setTimeout(() => {
-          result.innerHTML = `
-            <div class="final-answer">
-              <div class="big">No</div>
-              <span class="wink">😉</span>
-            </div>`;
+          const answer = nationality === 'czech'
+            ? `<div class="final-answer">
+                <div class="big">Just a little bit</div>
+                <span class="wink">😉</span>
+              </div>`
+            : `<div class="final-answer">
+                <div class="big">No</div>
+                <span class="wink">😉</span>
+              </div>`;
+          result.innerHTML = answer;
           btn.disabled = false;
           btn.textContent = "Ask Again! 🔥";
         }, 400);
