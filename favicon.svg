@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#ff7a18" />
-      <stop offset="100%" stop-color="#dc2626" />
-    </linearGradient>
-    <linearGradient id="pepper" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#fff7ed" />
-      <stop offset="100%" stop-color="#ffe7d1" />
+      <stop offset="0%" stop-color="#2a1208" />
+      <stop offset="100%" stop-color="#120806" />
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="120" fill="url(#bg)" />
-  <path d="M315 125c26-19 59-24 89-15-28 8-45 26-53 55-3 12-16 18-28 14s-18-16-14-28c2-8 4-17 6-26z" fill="#14532d"/>
-  <path d="M185 247c12-72 74-125 148-125 50 0 100 28 115 75 17 53-3 114-52 151-36 27-81 42-125 42-34 0-63-10-84-29-24-22-34-52-29-85 6-27 19-52 27-59zm50 7c-6 10-13 25-17 44-3 18 2 33 14 45 13 12 33 19 59 19 69 0 158-49 158-128 0-27-13-48-36-62-17-11-38-16-58-16-53 0-97 37-109 98z" fill="url(#pepper)"/>
+  <text
+    x="256"
+    y="286"
+    font-size="230"
+    text-anchor="middle"
+    dominant-baseline="middle"
+  >🔥</text>
 </svg>
